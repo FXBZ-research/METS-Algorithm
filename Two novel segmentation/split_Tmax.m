@@ -43,3 +43,20 @@ end
 chromR(cellfun(@isempty,chromR)) = [];
 
 end
+
+function [isT_able] = T_able(distance_table,V_speed,T_Customer,a,Tmax)
+
+b=[1 a+1 1];
+t = 0;
+for i=1:numel(b)-1
+t = t + distance_table(b(i),b(i+1));
+end
+t = t/V_speed + numel(a)*T_Customer;
+
+if t > Tmax
+    isT_able = 0;
+else 
+    isT_able = 1;
+end
+
+end
