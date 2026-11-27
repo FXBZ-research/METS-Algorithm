@@ -132,9 +132,9 @@ for tspid=par_hgs.popSizeMu*4+1 : par_hgs.maxIter
 
     % Two novel segmentation
     if rand <= 0.5
-        [chromR] = split_Dmax(vrp,tsp,par_hgs);   %(Dmax)
+        [chromR] = split_Dmax(vrp,offspring_tsp,par_hgs);   %(Dmax)
     else
-        [chromR] = split_Tmax(vrp,tsp,par_hgs);   %(Tmax)
+        [chromR] = split_Tmax(vrp,offspring_tsp,par_hgs);   %(Tmax)
     end
 
     % Read information from complete solutions
