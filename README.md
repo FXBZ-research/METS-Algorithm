@@ -7,7 +7,7 @@ It integrates **separate constraint-based tour segmentation**, **diversity–fea
 ---
 ## 📢 Citation Notice
 ---
-## 🛠️ Erratum & Code Update Notice
+# 🛠️ Erratum & Code Update Notice
 
 We sincerely thank **Dr. Luka Matijević** and **Mateja Civkaroski** (Mathematical Institute of the Serbian Academy of Sciences and Arts) for carefully inspecting our code and results and bringing the following issues to our attention.
 
@@ -29,7 +29,8 @@ Accordingly, across the 40 existing public benchmark instances (`S-Central` and 
 
 ### 2. Fix in `Main_METS.m`
 - **Issue & Fix:** Because of uploading the wrong `Main_METS.m` (lines 135 and 137), the variable `tsp` was mistakenly passed to `split_Dmax` and `split_Tmax` instead of `offspring_tsp`. We have updated the correct file.
-- 
+
+### Notice
 our paper on **METS** has now been published in **IEEE Transactions on Evolutionary Computation**.  
 If you use METS in your research, please kindly **cite our work** — this is very important for us. Thank you!
 
