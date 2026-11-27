@@ -5,9 +5,32 @@ It integrates **separate constraint-based tour segmentation**, **diversity–fea
 
 
 ---
-## 📢 Citation Notice (Please Read)
+## 📢 Citation Notice
+---
+## 🛠️ Erratum & Code Update Notice
 
-Above all, our paper on **METS** has now been published in **IEEE Transactions on Evolutionary Computation**.  
+We sincerely thank **Dr. Luka Matijević** and **Mateja Civkaroski** (Mathematical Institute of the Serbian Academy of Sciences and Arts) for carefully inspecting our code and results and bringing the following issues to our attention.
+
+### 1. Bug Fix Affecting `S-Central_4` (`15_4`)
+- **Issue:** An off-by-one indexing bug existed in `Efficient local search/NewRoute_m1.m` (lines 68–69) and `Efficient local search/NewRoute_m2.m` (line 79), where `dAll(node_addAfs, 1)` was referenced instead of `dAll(node_addAfs+1, 1)`.
+- **Why only `S-Central_4` was affected:** Because all indices `>= n + 2` in `dAll` correspond to AFS clones, this bug stays completely silent whenever the current solution already contains at least one AFS visit. It can only affect feasibility when a solution has zero AFS visits at the moment `NewRoute_m1/m2` creates the first AFS route (`node_addAfs = n + 1`, inadvertently reading the distance of the last customer `C_n` to the depot instead of the AFS) *and* `C_n` happens to be substantially closer to the depot than the AFS. On `S-Central_4`, `C_15` is 17.28 miles closer to the depot than `S1`, causing 4 out of 30 runs (including the reported `947.98`) to underestimate Route 1's duration and appear feasible while actually exceeding `T_max = 7.0 h`.
+- **Verification across all other instances:** We conducted an independent feasibility audit across all 60 benchmark instances and confirmed that **none of the other 59 instances** (the remaining 9 `S-Central`, all 30 `M-Central`, and all 20 `Beijing` instances) were affected—all their reported best solutions have zero distance drift and are strictly feasible under the private-station rescheduling model. All main conclusions of the paper remain unchanged.
+- **Fix & Updated Results for `S-Central_4`:** This bug has been fixed in commit `dc32e61`. After re-running the 4 affected random seeds with the fixed code, the updated 30-run statistics for `S-Central_4` (Table II) are:
+
+| Metric | Original (Paper) | Updated (Fixed) | GRASP (Re-implemented) |
+| :--- | :---: | :---: | :---: |
+| **Best** | ~~947.98~~ *(infeasible)* | **1098.49** | 1098.49 |
+| **Avg ± Std** | ~~1086.91 ± 37.92~~ | **1100.56 ± 5.41** | 1128.93 ± 17.06 |
+| **Worst** | ~~1099.24~~ | **1119.40** | 1167.85 |
+| **Time-to-Best (s)** | ~~27.66~~ | **18.91** | 56.37 |
+| **Imp. A vs. GRASP** | ~~-3.72%~~ | **-2.51%** *(p = 2.55×10⁻⁶)* | — |
+
+Accordingly, across the 40 existing public benchmark instances (`S-Central` and `M-Central`), METS discovers **30 new best-known solutions** (all 30 `M-Central` instances) rather than 31.
+
+### 2. Fix in `Main_METS.m`
+- **Issue & Fix:** Because of uploading the wrong `Main_METS.m` (lines 135 and 137), the variable `tsp` was mistakenly passed to `split_Dmax` and `split_Tmax` instead of `offspring_tsp`. We have updated the correct file.
+- 
+our paper on **METS** has now been published in **IEEE Transactions on Evolutionary Computation**.  
 If you use METS in your research, please kindly **cite our work** — this is very important for us. Thank you!
 
 ---
