@@ -76,7 +76,7 @@ if nodeX <= nbClients
         time_su(routeU) = time_su(routeU) + costOne/speed - 2*everTime;
     end
     distance_pre(routeAFS,1) = dAll(1,nodeU+1) + dAll(nodeU+1,nodeX+1) + dAll(nodeX+1,node_addAfs+1);
-    distance_su(routeAFS,1) = dAll(node_addAfs,1);
+    distance_su(routeAFS,1) = dAll(node_addAfs+1,1);
     time_afs(routeAFS,1) = distance_pre(routeAFS)/speed + (2*everTime);
     time_su(routeAFS,1) = distance_su(routeAFS)/speed + everTime;
     pd_v(routeU,1) = max(distance_pre(routeU) - V_Dmax,0);
