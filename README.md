@@ -6,8 +6,7 @@ It integrates **separate constraint-based tour segmentation**, **diversity–fea
 
 ---
 ## 📢 Citation Notice
----
-# 🛠️ Erratum & Code Update Notice
+## 🛠️ Erratum & Code Update Notice
 
 We sincerely thank **Dr. Luka Matijević** and **Mateja Civkaroski** (Mathematical Institute of the Serbian Academy of Sciences and Arts) for carefully inspecting our code and results and bringing the following issues to our attention.
 
